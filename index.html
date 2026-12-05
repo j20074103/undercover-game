@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>誰是臥底</title>
+<style>
+:root{--bg:#F4F1EA;--card:#FFFFFF;--ink:#1D3D59;--mute:#6B7A88;--pri:#0B74A3;--acc:#DB8F51;--spy:#B03A48;--ok:#22AFC0;--line:#E2DDD2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1A24;--card:#172735;--ink:#EAF0F5;--mute:#93A4B3;--pri:#3FA6D6;--acc:#E8A46E;--spy:#E2667A;--ok:#4CC6D4;--line:#25394A}}
+:root[data-theme="dark"]{--bg:#0F1A24;--card:#172735;--ink:#EAF0F5;--mute:#93A4B3;--pri:#3FA6D6;--acc:#E8A46E;--spy:#E2667A;--ok:#4CC6D4;--line:#25394A}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;min-height:100dvh}
+main{max-width:520px;margin:0 auto;padding:max(20px,env(safe-area-inset-top)) 16px max(28px,env(safe-area-inset-bottom))}
+h1{font-size:34px;margin:8px 0 4px;letter-spacing:2px}
+.sub{color:var(--mute);margin:0 0 20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0}
+.row+.row{border-top:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:10px}
+.step button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px}
+.step b{min-width:28px;text-align:center;font-size:20px;font-variant-numeric:tabular-nums}
+.btn{display:block;width:100%;min-height:52px;border:0;border-radius:16px;background:var(--pri);color:#fff;font-size:18px;font-weight:600;margin-top:10px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pri);border:1px solid var(--line)}
+.btn.warn{background:var(--spy)}
+.switch{width:52px;height:32px;border-radius:16px;background:var(--line);position:relative;border:0}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:.2s}
+.switch.on{background:var(--ok)}.switch.on::after{left:23px}
+.big{text-align:center;padding:36px 18px}
+.big .who{font-size:15px;color:var(--mute)}
+.big .num{font-size:64px;font-weight:700;margin:6px 0}
+.word{font-size:44px;font-weight:700;letter-spacing:4px;margin:18px 0;color:var(--acc)}
+.hint{color:var(--mute);font-size:14px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px}
+.p{min-height:76px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;font-weight:600;cursor:pointer;position:relative}
+.p.sel{border:2px solid var(--spy);background:color-mix(in srgb,var(--spy) 10%,var(--card))}
+.p.dead{opacity:.35;text-decoration:line-through;cursor:default}
+.p small{display:block;font-size:12px;font-weight:400;color:var(--mute);margin-top:4px}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px;background:var(--line);color:var(--ink)}
+.tag.spy{background:var(--spy);color:#fff}.tag.blank{background:var(--acc);color:#fff}
+table{width:100%;border-collapse:collapse}td{padding:10px 4px;border-top:1px solid var(--line)}td:last-child{text-align:right}
+input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;font-size:16px}
+.pair{display:flex;gap:8px;margin-top:8px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+const BANK0=0;const BANK=[["周杰倫","林俊傑"],["五月天","蘇打綠"],["蔡依林","王心凌"],["F4","飛輪海"],["賈靜雯","林心如"],["吳宗憲","胡瓜"],["周星馳","成龍"],["那些年","我的少女時代"],["流星花園","惡作劇之吻"],["康熙來了","大學生了沒"],["灌籃高手","網球王子"],["航海王","火影忍者"],["寶可夢","數碼寶貝"],["哆啦A夢","蠟筆小新"],["哈利波特","魔戒"],["漫威","DC"],["楓之谷","仙境傳說"],["天堂","魔獸世界"],["英雄聯盟","傳說對決"],["MSN","無名小站"],["PTT","Dcard"],["LINE","Instagram"],["Netflix","YouTube"],["Yahoo奇摩","PChome"],["Nokia","Motorola"],["Switch","PS5"],["iPhone","iPad"],["Uber Eats","foodpanda"],["7-11","全家"],["星巴克","路易莎"],["麥當勞","肯德基"],["鼎泰豐","海底撈"],["王品","饗食天堂"],["家樂福","好市多"],["IKEA","無印良品"],["50嵐","清心福全"],["鹹酥雞","滷味"],["夜市","百貨週年慶"],["悠遊卡","一卡通"],["Gogoro","YouBike"],["高鐵","台鐵"],["墾丁","綠島"],["九份","淡水"],["日本","韓國"],["迪士尼","環球影城"],["尾牙","婚禮"],["相親","聯誼"],["年終","三節獎金"],["房貸","房租"],["健身房","瑜珈"]];
+let S={civ:5,spies:1,blanks:0,custom:[],names:""};
+const BASE=(location.protocol.startsWith("http")&&!/claude|usercontent|sandbox/.test(location.hostname))?location.href.split("#")[0]:"https://claude.ai/artifact/GTTnmmjFqJvnRznAcDQbUD";
+const KEY="wodi2026";
+function enc(o){const b=new TextEncoder().encode(JSON.stringify(o));const x=b.map((c,i)=>c^KEY.charCodeAt(i%KEY.length));let t="";x.forEach(c=>t+=String.fromCharCode(c));return btoa(t).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function dec(t){t=t.replace(/-/g,"+").replace(/_/g,"/");const r=atob(t);const b=Uint8Array.from(r,(c,i)=>c.charCodeAt(0)^KEY.charCodeAt(i%KEY.length));return JSON.parse(new TextDecoder().decode(b))}
+const nameOf=i=>(G&&G.names[i])?G.names[i]:`${i+1} 號`;
+try{Object.assign(S,JSON.parse(localStorage.getItem("wodi")||"{}"))}catch(e){}
+delete S.n;delete S.blank;
+Object.defineProperty(S,"n",{get(){return S.civ+S.spies+S.blanks},enumerable:false});
+const save=()=>{try{localStorage.setItem("wodi",JSON.stringify(S))}catch(e){}};
+let G=null;const $=document.getElementById("app");
+function home(){
+  save();
+  $.innerHTML=`<h1>誰是臥底</h1><p class="sub">一支手機輪流傳，看完詞就交給下一位。目前共 <b>${S.n}</b> 人。</p>
+  <div class="card">
+   <div class="row"><span>好人人數</span><div class="step"><button data-k="civ" data-d="-1">−</button><b>${S.civ}</b><button data-k="civ" data-d="1">＋</button></div></div>
+   <div class="row"><span>臥底人數</span><div class="step"><button data-k="spies" data-d="-1">−</button><b>${S.spies}</b><button data-k="spies" data-d="1">＋</button></div></div>
+   <div class="row"><span>白板人數<br><small class="hint">白板沒有詞，靠聽別人猜</small></span><div class="step"><button data-k="blanks" data-d="-1">−</button><b>${S.blanks}</b><button data-k="blanks" data-d="1">＋</button></div></div>
+   ${S.civ<=S.spies+S.blanks?`<p class="hint" style="color:var(--spy);margin:6px 0 0">好人比臥底加白板少或一樣多，開局就很難贏，建議多加好人。</p>`:""}
+  </div>
+  <div class="card"><div class="row" style="padding-top:0"><span>玩家名字（選填，一行一個）</span><span class="tag">${S.names.split(/\n/).filter(x=>x.trim()).length} 人</span></div>
+   <textarea id="nm" rows="4" style="width:100%;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font-size:16px;font-family:inherit" placeholder="小明&#10;阿華&#10;...">${S.names}</textarea>
+   <p class="hint" style="margin:6px 0 0">名字依序對應 1 號、2 號…；人數要和上面的總人數一樣。</p>
+  </div>
+  <div class="card"><div class="row" style="padding-top:0"><span>自訂詞組（選填）</span><span class="tag">${S.custom.length} 組</span></div>
+   <div class="pair"><input type="text" id="c1" placeholder="好人詞"><input type="text" id="c2" placeholder="臥底詞"></div>
+   <button class="btn ghost" id="add">加入詞組</button>
+   ${S.custom.length?`<button class="btn ghost" id="clr">清除自訂詞組</button>`:""}
+  </div>
+  <p id="warn" class="hint hidden" style="color:var(--spy);font-weight:600"></p><button class="btn" id="go">開始發詞</button>
+  <details class="card" style="margin-top:14px"><summary>怎麼玩</summary><p class="hint">1. 每人輪流拿手機看自己的詞，好人拿到同一個詞，臥底拿到相近的另一個詞。<br>2. 從起始玩家開始，每人用一句話描述自己的詞，不能直接說出詞。<br>3. 描述完一輪後大家討論、投票，票數最高的人出局並翻開身分。<br>4. 臥底和白板全部出局好人贏；剩下的臥底不少於好人時臥底贏；白板撐到只剩兩人時白板贏。</p></details>`;
+  $.querySelectorAll("[data-k]").forEach(b=>b.onclick=()=>{const k=b.dataset.k,d=+b.dataset.d;
+    const min={civ:2,spies:1,blanks:0}[k];const v=Math.max(min,S[k]+d);if(d>0&&S.n>=20)return;S[k]=v;home()});
+  add.onclick=()=>{const a=c1.value.trim(),b=c2.value.trim();if(a&&b&&a!==b){S.custom.push([a,b]);home()}};
+  if(window.clr)clr.onclick=()=>{S.custom=[];home()};
+  nm.oninput=()=>{S.names=nm.value;save()};
+  go.onclick=start;
+}
+function start(){
+  const bank=S.custom.length?S.custom:BANK;let pair=bank[Math.random()*bank.length|0];
+  if(Math.random()<.5)pair=[pair[1],pair[0]];
+  const roles=Array(S.n).fill("civ");let idx=[...Array(S.n).keys()].sort(()=>Math.random()-.5);
+  for(let i=0;i<S.spies;i++)roles[idx[i]]="spy";for(let i=0;i<S.blanks;i++)roles[idx[S.spies+i]]="blank";
+  const names=S.names.split(/\n/).map(x=>x.trim()).filter(Boolean);
+  if(names.length&&names.length!==S.n){const w=document.getElementById("warn");w.textContent=`名字有 ${names.length} 個，但總人數是 ${S.n} 人。請把好人／臥底／白板人數調到加起來等於 ${names.length}，或增減名字。`;w.classList.remove("hidden");w.scrollIntoView({block:"center"});return}
+  G={pair,roles,names,alive:Array(S.n).fill(true),i:0,round:1,first:Math.random()*S.n|0,id:Math.random().toString(36).slice(2,6)};
+  links();
+}
+function linkOf(i){return BASE+"#p="+enc({g:G.id,n:i+1,m:G.names[i]||"",w:wordOf(G.roles[i])||""})}
+function links(){
+  $.innerHTML=`<h1 style="font-size:26px">傳給每個人</h1><p class="sub">按「傳送」把連結用 LINE 傳給本人，每條連結只看得到自己的號碼和詞。</p>
+  <div class="card">${[...Array(S.n).keys()].map(i=>`<div class="row"><span><b>${G.names[i]||""}</b> <span class="tag">${i+1} 號</span></span><button class="btn" style="width:auto;min-height:44px;padding:0 18px;margin:0" data-i="${i}">傳送</button></div>`).join("")}</div>
+  <button class="btn" id="all" style="background:var(--acc)">一次複製全部連結</button><textarea id="alltxt" class="hidden" rows="8" readonly style="width:100%;margin-top:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font-size:14px"></textarea><button class="btn" id="pl">大家都收到了，開始</button>
+  <button class="btn ghost" id="pass">改用輪流傳手機看詞</button>`;
+  $.querySelectorAll("[data-i]").forEach(b=>b.onclick=async()=>{const i=+b.dataset.i,u=linkOf(i),t=`誰是臥底｜${nameOf(i)}的詞（只有你能看）`;
+    try{if(navigator.share){await navigator.share({title:t,text:t,url:u})}else{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="已複製"}}catch(e){try{await navigator.clipboard.writeText(t+"\n"+u);b.textContent="已複製"}catch(_){prompt("複製這條連結",u)}}
+    b.style.background="var(--ok)"});
+  all.onclick=async()=>{const t=[...Array(S.n).keys()].map(i=>`${nameOf(i)}（${i+1} 號）\n${linkOf(i)}`).join("\n\n");
+    alltxt.value=t;alltxt.classList.remove("hidden");
+    try{await navigator.clipboard.writeText(t);all.textContent="已複製全部，貼到記事本再各自轉傳"}catch(e){alltxt.select();all.textContent="請長按下面文字全選複製"}};
+  pl.onclick=()=>play();pass.onclick=()=>deal(false);
+}
+function wordOf(r){return r==="civ"?G.pair[0]:r==="spy"?G.pair[1]:null}
+function deal(shown){
+  if(G.i>=S.n)return play();
+  const r=G.roles[G.i];
+  $.innerHTML=`<div class="card big"><div class="who">請把手機交給</div><div class="num">${nameOf(G.i)}</div>${G.names[G.i]?`<div class="tag">${G.i+1} 號</div>`:""}
+   ${shown?(r==="blank"?`<div class="word" style="color:var(--mute)">你是白板</div><p class="hint">你沒有詞，仔細聽別人怎麼說，假裝你也知道。</p>`:`<div class="hint">你的詞是</div><div class="word">${wordOf(r)}</div><p class="hint">記好後按下一步，別讓別人看到。</p>`)
+   :`<p class="hint">確認只有你在看螢幕，再按下面的按鈕。</p>`}
+   <button class="btn" id="nx">${shown?"記住了，蓋起來":"看我的詞"}</button></div>`;
+  nx.onclick=()=>{if(shown){G.i++;deal(false)}else deal(true)};
+}
+function aliveIdx(){return G.alive.map((a,i)=>a?i:-1).filter(i=>i>=0)}
+function play(sel=-1){
+  const al=aliveIdx();let f=G.first;while(!G.alive[f])f=(f+1)%S.n;
+  $.innerHTML=`<h1 style="font-size:26px">第 ${G.round} 輪</h1><p class="sub">從 <b>${nameOf(f)}</b> 開始順時針描述，描述完投票，點選被投出的人。</p>
+  <div class="grid">${[...Array(S.n).keys()].map(i=>`<button class="p ${G.alive[i]?"":"dead"} ${i===sel?"sel":""}" data-i="${i}" ${G.alive[i]?"":"disabled"}>${nameOf(i)}<small>${G.names[i]?(i+1)+" 號・":""}${G.alive[i]?"存活":"出局"}</small></button>`).join("")}</div>
+  <button class="btn warn ${sel<0?"hidden":""}" id="out">確認 ${sel>=0?nameOf(sel):""} 出局</button>
+  <button class="btn ghost" id="peek">忘記詞了？重看</button>
+  <button class="btn ghost" id="quit">結束並公布答案</button>`;
+  $.querySelectorAll(".p[data-i]").forEach(b=>b.onclick=()=>play(+b.dataset.i));
+  if(sel>=0)out.onclick=()=>eliminate(sel);
+  peek.onclick=peekPick;quit.onclick=()=>end("遊戲中止");
+}
+function peekPick(){
+  $.innerHTML=`<h1 style="font-size:26px">誰要重看？</h1><div class="grid">${aliveIdx().map(i=>`<button class="p" data-i="${i}">${nameOf(i)}</button>`).join("")}</div><button class="btn ghost" id="bk">返回</button>`;
+  $.querySelectorAll(".p").forEach(b=>b.onclick=()=>{const i=+b.dataset.i,r=G.roles[i];
+    $.innerHTML=`<div class="card big"><div class="num">${nameOf(i)}</div>${r==="blank"?`<div class="word" style="color:var(--mute)">你是白板</div>`:`<div class="word">${wordOf(r)}</div>`}<button class="btn" id="bk">蓋起來</button></div>`;bk.onclick=()=>play()});
+  bk.onclick=()=>play();
+}
+function eliminate(i){
+  G.alive[i]=false;const r=G.roles[i];
+  const al=aliveIdx(),sp=al.filter(j=>G.roles[j]==="spy").length,bl=al.filter(j=>G.roles[j]==="blank").length,cv=al.length-sp-bl;
+  let res=null;
+  if(sp===0&&bl===0)res="好人獲勝";
+  else if(bl>0&&al.length<=2)res="白板獲勝";
+  else if(sp>0&&sp>=cv)res="臥底獲勝";
+  const label=r==="spy"?`<span class="tag spy">臥底</span>`:r==="blank"?`<span class="tag blank">白板</span>`:`<span class="tag">好人</span>`;
+  $.innerHTML=`<div class="card big"><div class="who">出局的是</div><div class="num">${nameOf(i)}</div><div style="font-size:22px">${label}</div>
+   <p class="hint" style="margin-top:16px">${res?"遊戲結束！":`還剩 ${al.length} 人，繼續下一輪。`}</p>
+   <button class="btn" id="nx">${res?"看結果":"下一輪"}</button></div>`;
+  nx.onclick=()=>{if(res)end(res);else{G.round++;play()}};
+}
+function end(title){
+  $.innerHTML=`<h1>${title}</h1><div class="card"><div class="row" style="padding-top:0"><span>好人詞</span><b>${G.pair[0]}</b></div><div class="row"><span>臥底詞</span><b style="color:var(--spy)">${G.pair[1]}</b></div></div>
+  <div class="card"><table>${G.roles.map((r,i)=>`<tr><td>${nameOf(i)} ${G.alive[i]?"":"<small class='hint'>（出局）</small>"}</td><td>${r==="spy"?`<span class="tag spy">臥底</span>`:r==="blank"?`<span class="tag blank">白板</span>`:`<span class="tag">好人</span>`}</td></tr>`).join("")}</table></div>
+  <button class="btn" id="again">同設定再來一局</button><button class="btn ghost" id="hm">回設定</button>`;
+  again.onclick=start;hm.onclick=home;
+}
+function viewer(){
+  try{const o=dec(location.hash.split("p=")[1]);
+    $.innerHTML=`<h1>誰是臥底</h1><div class="card big"><div class="who">${o.m?"玩家":""}</div><div class="num" style="font-size:44px">${o.m||o.n+" 號"}</div>${o.m?`<span class="tag">${o.n} 號</span>`:""}
+    <div id="cover"><p class="hint" style="margin-top:20px">確認旁邊沒人在看，再按下面的按鈕。</p><button class="btn" id="sh">看我的詞</button></div>
+    <div id="ans" class="hidden">${o.w?`<div class="hint" style="margin-top:20px">你的詞是</div><div class="word">${o.w}</div>`:`<div class="word" style="color:var(--mute)">你是白板</div><p class="hint">你沒有詞，聽別人描述，假裝你也知道。</p>`}<button class="btn ghost" id="hd">蓋起來</button></div>
+    <p class="hint" style="margin-top:14px">局號 ${o.g}・換新一局會收到新連結</p></div>`;
+    sh.onclick=()=>{cover.classList.add("hidden");ans.classList.remove("hidden")};hd.onclick=()=>{ans.classList.add("hidden");cover.classList.remove("hidden")};
+  }catch(e){home()}
+}
+if(location.hash.includes("p="))viewer();else home();
+</script>
+</body>
+</html>
