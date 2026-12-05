@@ -46,7 +46,7 @@ input[type=text]{width:100%;min-height:44px;border-radius:12px;border:1px solid 
 <body>
 <main id="app"></main>
 <script>
-const BANK0=0;const BANK=[["周杰倫","林俊傑"],["五月天","蘇打綠"],["蔡依林","王心凌"],["F4","飛輪海"],["賈靜雯","林心如"],["吳宗憲","胡瓜"],["周星馳","成龍"],["那些年","我的少女時代"],["流星花園","惡作劇之吻"],["康熙來了","大學生了沒"],["灌籃高手","網球王子"],["航海王","火影忍者"],["寶可夢","數碼寶貝"],["哆啦A夢","蠟筆小新"],["哈利波特","魔戒"],["漫威","DC"],["楓之谷","仙境傳說"],["天堂","魔獸世界"],["英雄聯盟","傳說對決"],["MSN","無名小站"],["PTT","Dcard"],["LINE","Instagram"],["Netflix","YouTube"],["Yahoo奇摩","PChome"],["Nokia","Motorola"],["Switch","PS5"],["iPhone","iPad"],["Uber Eats","foodpanda"],["7-11","全家"],["星巴克","路易莎"],["麥當勞","肯德基"],["鼎泰豐","海底撈"],["王品","饗食天堂"],["家樂福","好市多"],["IKEA","無印良品"],["50嵐","清心福全"],["鹹酥雞","滷味"],["夜市","百貨週年慶"],["悠遊卡","一卡通"],["Gogoro","YouBike"],["高鐵","台鐵"],["墾丁","綠島"],["九份","淡水"],["日本","韓國"],["迪士尼","環球影城"],["尾牙","婚禮"],["相親","聯誼"],["年終","三節獎金"],["房貸","房租"],["健身房","瑜珈"]];
+const BANK0=0;const BANK=[["周杰倫","周星馳"],["五月天","梅雨季"],["蔡依林","蔡英文"],["林志玲","長頸鹿"],["吳宗憲","脫口秀"],["康熙來了","御膳房"],["流星花園","許願池"],["那些年","畢業紀念冊"],["灌籃高手","紅頭髮"],["航海王","草帽"],["哆啦A夢","時光機"],["蠟筆小新","內褲"],["寶可夢","扭蛋"],["楓之谷","香菇"],["天堂","地獄"],["英雄聯盟","復仇者聯盟"],["MSN","BB.Call"],["無名小站","自拍棒"],["PTT","鄉民"],["LINE","已讀不回"],["Netflix","爆米花"],["YouTube","直播主"],["iPhone","蘋果派"],["7-11","御飯糰"],["星巴克","美人魚"],["麥當勞","小丑"],["鼎泰豐","排隊"],["好市多","烤雞"],["IKEA","肉丸"],["50嵐","冰塊"],["鹹酥雞","九層塔"],["夜市","射氣球"],["悠遊卡","捷運"],["Gogoro","電池"],["高鐵","便當"],["墾丁","曬傷"],["九份","芋圓"],["日本","壽司"],["迪士尼","米老鼠"],["尾牙","抽獎"],["婚禮","紅包"],["相親","面試"],["年終","加班"],["房貸","卡奴"],["健身房","雞胸肉"],["露營","蚊子"],["颱風假","泡麵"],["週年慶","刷卡"],["婆婆","老闆"],["前任","鬼"]];
 let S={civ:5,spies:1,blanks:0,custom:[],names:""};
 const BASE=(location.protocol.startsWith("http")&&!/claude|usercontent|sandbox/.test(location.hostname))?location.href.split("#")[0]:"https://claude.ai/artifact/GTTnmmjFqJvnRznAcDQbUD";
 const KEY="wodi2026";
@@ -87,7 +87,7 @@ function home(){
 }
 function start(){
   const bank=S.custom.length?S.custom:BANK;let pair=bank[Math.random()*bank.length|0];
-  if(Math.random()<.5)pair=[pair[1],pair[0]];
+  
   const roles=Array(S.n).fill("civ");let idx=[...Array(S.n).keys()].sort(()=>Math.random()-.5);
   for(let i=0;i<S.spies;i++)roles[idx[i]]="spy";for(let i=0;i<S.blanks;i++)roles[idx[S.spies+i]]="blank";
   const names=S.names.split(/\n/).map(x=>x.trim()).filter(Boolean);
